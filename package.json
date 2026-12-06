@@ -1,0 +1,17 @@
+{
+  "name": "fstars",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "echo 'No build step required'",
+    "lint": "node -c server.js && node -c pricing-sync.js && node -c telegram-bot.js && node -c universal-api.js && node -c webapp/static/app.js && node -c webapp/static/collectibles.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5"
+  }
+}

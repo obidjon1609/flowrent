@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="uz" data-season="winter" data-dayphase="day" data-scheme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f2e7">
+  <meta name="description" content="Telegram Stars, Premium subscriptions, SMM services, and NFT rentals in a feature-rich WebApp.">
+  <meta property="og:title" content="FStars — Telegram Stars, Premium, SMM & NFT Rent">
+  <meta property="og:description" content="Telegram Stars, Premium subscriptions, SMM services, and NFT rentals in a feature-rich WebApp.">
+  <title>FStars — Telegram Stars, Premium, SMM &amp; NFT Rent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="/static/styles.css?v=20261206-mobile-fix">
+</head>
+<body>
+  <canvas id="season-canvas" class="season-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-aurora" aria-hidden="true"></div>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Responsive 3-Zone Top Bar -->
+    <header class="top-bar">
+      <div class="top-bar-inner">
+        <a href="#shop" class="brand-cluster" id="btn-brand-home" aria-label="FStars Bosh sahifa">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="20" height="20" fill="none">
+              <path d="M16 2.5L19.8 11.4L29.5 12.2L22.1 18.6L24.4 28L16 22.9L7.6 28L9.9 18.6L2.5 12.2L12.2 11.4L16 2.5Z" fill="url(#fs-star-grad)" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="fs-star-grad" x1="4" y1="3" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFE066"/>
+                  <stop offset="1" stop-color="#38BDF8"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-name">FStars</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="desktop-nav" aria-label="Asosiy sahifalar">
+          <button type="button" class="desktop-nav-link is-active" data-view="shop">
+            <span class="ui-icon-slot" data-ui-icon="shop"></span>
+            <span>Do‘kon</span>
+          </button>
+          <button type="button" class="desktop-nav-link" data-view="rent">
+            <span class="ui-icon-slot" data-ui-icon="nft"></span>
+            <span>NFT Ijara</span>
+          </button>
+          <button type="button" class="desktop-nav-link" data-view="orders">
+            <span class="ui-icon-slot" data-ui-icon="orders"></span>
+            <span>Buyurtmalar</span>
+            <span class="nav-count" id="desktop-orders-badge" hidden>0</span>
+          </button>
+          <button type="button" class="desktop-nav-link" data-view="api">
+            <span class="ui-icon-slot" data-ui-icon="api"></span>
+            <span>API</span>
+          </button>
+          <button type="button" class="desktop-nav-link" data-view="cabinet">
+            <span class="ui-icon-slot" data-ui-icon="cabinet"></span>
+            <span>Kabinet</span>
+          </button>
+          <button type="button" class="desktop-nav-link" data-view="admin" id="desktop-admin-tab">
+            <span class="ui-icon-slot" data-ui-icon="admin"></span>
+            <span>Admin</span>
+          </button>
+        </nav>
+
+        <div class="top-actions">
+          <button type="button" class="balance-chip" id="btn-quick-topup" aria-label="Hisob balansi va to‘ldirish">
+            <span class="balance-chip-amount tabular" id="header-balance">0 so‘m</span>
+            <span class="balance-chip-plus" aria-hidden="true">+</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content" id="main-content">
+      <!-- VIEW: SHOP -->
+      <section class="view-panel is-active" id="view-shop" aria-labelledby="shop-heading">
+        <div class="hero-card">
+          <div class="hero-season-art" id="hero-season-art" aria-hidden="true"></div>
+          <div class="hero-card-body">
+            <div class="hero-meta-row">
+              <span class="hero-greeting" id="hero-greeting">Assalomu alaykum!</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span class="hero-clock-text tabular" id="hero-clock">O‘zbekiston · --:--</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <button type="button" class="theme-trigger-link" id="btn-open-theme" aria-label="Mavsum va dizayn sozlamalari">
+                <span id="season-pill-emoji" aria-hidden="true">❄️</span>
+                <span id="season-pill-label">Qish · Kunduz</span>
+              </button>
+            </div>
+            <h1 id="shop-heading" class="hero-title">Qishki Premium Do‘kon</h1>
+            <p class="hero-subtitle" id="hero-tagline">Stars, Telegram Premium, SMM va NFT ijarasi bitta tezkor ilovada.</p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary" id="btn-hero-topup">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                <span>Hisob to‘ldirish</span>
+              </button>
+              <button type="button" class="btn btn-surface" id="btn-hero-post-stars">
+                <span class="emoji-slot" data-anim-emoji="star" data-emoji-size="is-sm"></span>
+                <span>Postga Stars</span>
+              </button>
+            </div>
+          </div>
+
+          <aside class="hero-rates-panel" aria-label="Joriy kurslar va balans">
+            <div class="rate-row">
+              <span class="rate-label-wrap"><span class="ui-icon-slot" data-ui-icon="wallet"></span><span class="rate-label">Joriy balans</span></span>
+              <strong class="rate-value tabular" id="hero-balance">0 so‘m</strong>
+            </div>
+            <div class="rate-row">
+              <span class="rate-label-wrap"><span class="ui-icon-slot" data-ui-icon="star"></span><span class="rate-label">1 Post Star</span></span>
+              <strong class="rate-value tabular" id="hero-star-rate">—</strong>
+            </div>
+            <div class="rate-row">
+              <span class="rate-label-wrap"><span class="ui-icon-slot" data-ui-icon="diamond"></span><span class="rate-label">TON kursi</span></span>
+              <strong class="rate-value tabular" id="hero-ton-rate">—</strong>
+            </div>
+            <div class="rate-row rate-source-row">
+              <span class="rate-label-wrap"><span class="ui-icon-slot" data-ui-icon="sync"></span><span class="rate-label">Manba</span></span>
+              <span class="rate-source-text" id="hero-rate-source">Yuklanmoqda...</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="shop-controls-bar">
+          <nav class="category-rail" aria-label="Xizmat kategoriyalari">
+            <button type="button" class="cat-pill is-active" data-cat="stars">
+              <span class="emoji-slot" data-anim-emoji="stars" data-emoji-size="is-sm"></span>
+              <span>Stars</span>
+              <span class="cat-count tabular" id="count-stars">0</span>
+            </button>
+            <button type="button" class="cat-pill" data-cat="premium">
+              <span class="emoji-slot" data-anim-emoji="diamond" data-emoji-size="is-sm"></span>
+              <span>Premium</span>
+              <span class="cat-count tabular" id="count-premium">0</span>
+            </button>
+            <button type="button" class="cat-pill" data-cat="smm">
+              <span class="emoji-slot" data-anim-emoji="smm" data-emoji-size="is-sm"></span>
+              <span>SMM</span>
+              <span class="cat-count tabular" id="count-smm">0</span>
+            </button>
+            <button type="button" class="cat-pill" data-cat="gift">
+              <span class="emoji-slot" data-anim-emoji="gift" data-emoji-size="is-sm"></span>
+              <span>Giftlar</span>
+              <span class="cat-count tabular" id="count-gift">0</span>
+            </button>
+          </nav>
+
+          <search class="search-box">
+            <label for="catalog-search" class="sr-only">Xizmatlarni qidirish</label>
+            <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="catalog-search" type="search" class="search-input" placeholder="Xizmat qidirish...">
+          </search>
+        </div>
+
+        <!-- Post Stars Interactive Calculator (shown in Stars tab) -->
+        <section class="panel-card calc-card" id="post-stars-panel" aria-labelledby="calc-heading">
+          <div class="panel-header">
+            <div>
+              <span class="eyebrow">Tezkor yetkazish · Jonli hisob</span>
+              <h2 id="calc-heading" class="panel-title">Postga Stars yuborish</h2>
+            </div>
+            <span class="price-text tabular" id="calc-unit-badge">— so‘m / ⭐</span>
+          </div>
+
+          <div class="calc-grid">
+            <div class="field-group">
+              <label for="post-link-input" class="field-label">Telegram post havolasi</label>
+              <div class="input-wrap">
+                <input
+                  id="post-link-input"
+                  class="text-input"
+                  type="url"
+                  inputmode="url"
+                  placeholder="https://t.me/kanal_nomi/123"
+                  autocomplete="off"
+                >
+                <button type="button" class="input-clear" id="btn-clear-post-link" aria-label="Havolani tozalash" hidden>×</button>
+              </div>
+              <p class="field-hint">Ommaviy kanal yoki guruh postining to‘liq havolasi</p>
+            </div>
+
+            <div class="field-group">
+              <div class="field-label-row">
+                <label for="post-qty-input" class="field-label">Stars miqdori</label>
+                <span class="field-meta tabular" id="calc-min-hint">Min: 1 ⭐</span>
+              </div>
+              <div class="qty-stepper">
+                <button type="button" class="stepper-btn" id="btn-qty-minus" aria-label="Miqdorni kamaytirish">−</button>
+                <input
+                  id="post-qty-input"
+                  class="qty-input tabular"
+                  type="number"
+                  inputmode="numeric"
+                  min="1"
+                  max="1000000"
+                  value="100"
+                >
+                <button type="button" class="stepper-btn" id="btn-qty-plus" aria-label="Miqdorni oshirish">+</button>
+              </div>
+              <div class="preset-chips" id="post-presets" role="group" aria-label="Tez tanlov miqdorlari">
+                <button type="button" class="preset-chip tabular" data-qty="50">50 ⭐</button>
+                <button type="button" class="preset-chip tabular is-selected" data-qty="100">100 ⭐</button>
+                <button type="button" class="preset-chip tabular" data-qty="250">250 ⭐</button>
+                <button type="button" class="preset-chip tabular" data-qty="500">500 ⭐</button>
+                <button type="button" class="preset-chip tabular" data-qty="1000">1 000 ⭐</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-summary">
+            <div class="calc-total-block">
+              <span class="calc-total-label">Jami to‘lov</span>
+              <strong class="calc-total-uzs tabular" id="calc-total-uzs">—</strong>
+              <span class="calc-total-alt tabular" id="calc-total-alt">Kurslar yuklanmoqda...</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" id="btn-order-post-stars">
+              <span>Buyurtma berish</span>
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- Catalog Grid -->
+        <div class="catalog-header">
+          <h2 class="section-heading" id="catalog-section-title">Hisobga Stars paketlari</h2>
+        </div>
+
+        <div class="products-grid" id="products-grid" aria-live="polite">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+        </div>
+      </section>
+
+      <!-- VIEW: RENT (NFT) -->
+      <section class="view-panel" id="view-rent" aria-labelledby="rent-heading" hidden>
+        <div class="section-banner">
+          <div>
+            <span class="eyebrow">Fragment · Bot Inventari</span>
+            <h1 id="rent-heading" class="section-title">NFT Ijara va Fragment Katalog</h1>
+            <p class="section-subtitle">TON orqali xavfsiz NFT ijarasi yoki Fragment’dagi jonli kolleksiyalar.</p>
+          </div>
+          <div class="segmented-control" role="tablist" aria-label="NFT bo‘limlari">
+            <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-rent-tab="bot">Bot Ijara</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-rent-tab="fragment">Fragment Jonli</button>
+          </div>
+        </div>
+
+        <div id="active-rental-banner" class="panel-card rental-tracker" hidden></div>
+
+        <div id="rent-bot-pane">
+          <div class="products-grid" id="rent-nfts-grid">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </div>
+
+        <div id="rent-fragment-pane" hidden>
+          <div class="fragment-controls">
+            <div class="chip-row" id="frag-cat-chips">
+              <button type="button" class="filter-chip is-active" data-frag-cat="all">
+                <span class="ui-icon-slot" data-ui-icon="layers"></span><span>Barchasi</span>
+              </button>
+              <button type="button" class="filter-chip" data-frag-cat="gifts">
+                <span class="ui-icon-slot" data-ui-icon="gift"></span><span>Giftlar</span>
+              </button>
+              <button type="button" class="filter-chip" data-frag-cat="usernames">
+                <span class="ui-icon-slot" data-ui-icon="at"></span><span>Usernamelar</span>
+              </button>
+              <button type="button" class="filter-chip" data-frag-cat="numbers">
+                <span class="ui-icon-slot" data-ui-icon="phone"></span><span>+888 Raqamlar</span>
+              </button>
+            </div>
+            <div class="fragment-filters-row">
+              <search class="search-box">
+                <label for="frag-search" class="sr-only">Fragment NFT qidirish</label>
+                <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input id="frag-search" type="search" class="search-input" placeholder="Nom yoki @username...">
+              </search>
+              <label for="frag-sort" class="sr-only">Saralash</label>
+              <select id="frag-sort" class="select-input">
+                <option value="default">Standart tartib</option>
+                <option value="price_asc">Arzonidan qimmatiga</option>
+                <option value="price_desc">Qimmatidan arzoniga</option>
+              </select>
+            </div>
+          </div>
+          <div class="products-grid" id="fragment-grid"></div>
+          <div class="load-more-wrap" id="frag-load-more-wrap" hidden>
+            <button type="button" class="btn btn-surface" id="btn-frag-more">Yana yuklash</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: ORDERS -->
+      <section class="view-panel" id="view-orders" aria-labelledby="orders-heading" hidden>
+        <div class="section-banner">
+          <div>
+            <span class="eyebrow">Buyurtma tarixi</span>
+            <h1 id="orders-heading" class="section-title">Buyurtmalarim va Ijaralar</h1>
+          </div>
+          <button type="button" class="btn btn-surface btn-sm" id="btn-refresh-orders">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 10-2.3 5.6M20 4v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <span>Yangilash</span>
+          </button>
+        </div>
+
+        <div class="chip-row" id="orders-filter-chips">
+          <button type="button" class="filter-chip is-active" data-order-filter="all"><span class="ui-icon-slot" data-ui-icon="layers"></span><span>Barchasi</span></button>
+          <button type="button" class="filter-chip" data-order-filter="pending"><span class="ui-icon-slot" data-ui-icon="clock"></span><span>Kutilmoqda</span></button>
+          <button type="button" class="filter-chip" data-order-filter="processing"><span class="ui-icon-slot" data-ui-icon="sync"></span><span>Jarayonda</span></button>
+          <button type="button" class="filter-chip" data-order-filter="completed"><span class="ui-icon-slot" data-ui-icon="check"></span><span>Bajarildi</span></button>
+        </div>
+
+        <div class="orders-list" id="orders-list"></div>
+      </section>
+
+      <!-- VIEW: UNIVERSAL API HUB (ADMIN PROTECTED) -->
+      <section class="view-panel" id="view-api" aria-labelledby="api-heading" hidden>
+        <div class="section-banner">
+          <div>
+            <span class="eyebrow">Universal Integratsiya · Stars, Gifts, NFT Rent &amp; SMM</span>
+            <h1 id="api-heading" class="section-title">Universal API Markazi</h1>
+            <p class="section-subtitle">Har qanday tashqi Stars, Gift, SMM yoki NFT ijara API’sini ulang va /api/v1 shlyuzi orqali boshqaring.</p>
+          </div>
+          <div class="section-banner-actions" id="api-header-controls" hidden>
+            <div class="segmented-control" role="tablist" aria-label="API bo‘limlari">
+              <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-api-tab="providers">Tashqi APIlar</button>
+              <button type="button" class="seg-btn" role="tab" aria-selected="false" data-api-tab="gateway">Gateway v1</button>
+            </div>
+            <button type="button" class="btn btn-surface btn-sm" id="btn-lock-api" title="Bo‘limni qulflash">
+              <span class="ui-icon-slot" data-ui-icon="admin"></span>
+              <span>Qulflash</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="api-auth-gate" class="auth-gate-wrap"></div>
+
+        <div id="api-authorized-content" hidden>
+          <div id="api-pane-providers">
+          <article class="panel-card bot-sync-card" id="bot-sync-card">
+            <div class="panel-header">
+              <div class="panel-title-row">
+                <span class="panel-ico-badge" data-ui-icon="sync"></span>
+                <div>
+                  <span class="eyebrow">Ulangan Telegram Bot · Real narxlar</span>
+                  <h2 class="panel-title" id="bot-sync-title">Bot bilan narx sinxronizatsiyasi</h2>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-sync-bot-prices">
+                <span class="ui-icon-slot" data-ui-icon="sync"></span>
+                <span>Narxlarni botdan olish</span>
+              </button>
+            </div>
+            <p class="panel-sub" id="bot-sync-status">Holat yuklanmoqda...</p>
+            <div class="api-form-row cols-2">
+              <label class="field-label">Tashqi Bot Narx API URL (ixtiyoriy — /api/bootstrap yoki /prices)
+                <input id="bot-pricing-url-input" class="text-input" type="url" placeholder="https://bot-server.com/api/catalog">
+              </label>
+              <label class="field-label">Bot API Kaliti (ixtiyoriy)
+                <input id="bot-pricing-key-input" class="text-input" type="password" placeholder="Bearer yoki X-API-Key" autocomplete="off">
+              </label>
+            </div>
+          </article>
+
+          <div class="api-providers-grid" id="api-providers-grid">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </div>
+
+        <div id="api-pane-gateway" hidden>
+          <article class="panel-card">
+            <div class="panel-header">
+              <div class="panel-title-row">
+                <span class="panel-ico-badge" data-ui-icon="key"></span>
+                <div>
+                  <span class="eyebrow">Kiruvchi API kaliti</span>
+                  <h2 class="panel-title">Barcha xizmatlar uchun yagona kalit</h2>
+                </div>
+              </div>
+              <button type="button" class="btn btn-surface btn-sm" id="btn-regen-api-key">
+                <span class="ui-icon-slot" data-ui-icon="sync"></span>
+                <span>Kalitni yangilash</span>
+              </button>
+            </div>
+            <p class="panel-sub">Bot, sayt yoki hamkor tizimlardan <code>X-API-Key</code> yoki <code>Authorization: Bearer</code> sarlavhasi orqali so‘rov yuboring.</p>
+            <div class="ref-link-box">
+              <code class="ref-code" id="inbound-api-key-text">Yuklanmoqda...</code>
+              <button type="button" class="btn btn-surface btn-sm" id="btn-copy-api-key">
+                <span class="ui-icon-slot" data-ui-icon="copy"></span>
+                <span>Nusxalash</span>
+              </button>
+            </div>
+          </article>
+
+          <div class="cabinet-split">
+            <article class="panel-card">
+              <div class="panel-title-row">
+                <span class="panel-ico-badge" data-ui-icon="plug"></span>
+                <div>
+                  <h2 class="panel-title">Universal API v1 Endpointlar</h2>
+                  <p class="panel-sub">Stars, Giftlar, SMM va NFT Rent uchun yagona REST format</p>
+                </div>
+              </div>
+              <div class="api-endpoint-list">
+                <div class="api-endpoint-row">
+                  <span class="api-method">GET</span>
+                  <code>/api/v1/services?category=stars|gift|nft</code>
+                </div>
+                <div class="api-endpoint-row">
+                  <span class="api-method">POST</span>
+                  <code>/api/v1/orders</code>
+                </div>
+                <div class="api-endpoint-row">
+                  <span class="api-method">POST</span>
+                  <code>/api/v1/rentals</code>
+                </div>
+                <div class="api-endpoint-row">
+                  <span class="api-method">GET</span>
+                  <code>/api/v1/orders/:uid</code>
+                </div>
+              </div>
+              <pre class="api-code-box" id="api-curl-example">curl -X POST /api/v1/orders \
+  -H "X-API-Key: &lt;KALIT&gt;" \
+  -H "Content-Type: application/json" \
+  -d '{"type":"stars","target":"@username","quantity":100}'</pre>
+            </article>
+
+            <article class="panel-card">
+              <div class="panel-title-row">
+                <span class="panel-ico-badge" data-ui-icon="play"></span>
+                <div>
+                  <h2 class="panel-title">Jonli API Sinov (Playground)</h2>
+                  <p class="panel-sub">Universal /api/v1 endpointini darhol tekshiring</p>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="api-play-endpoint">Endpoint</label>
+                <select id="api-play-endpoint" class="select-input">
+                  <option value="services">GET /api/v1/services (Barcha Stars, Gift, NFT)</option>
+                  <option value="order_stars">POST /api/v1/orders (Stars yuborish)</option>
+                  <option value="order_gift">POST /api/v1/orders (Gift yuborish)</option>
+                  <option value="rent_nft">POST /api/v1/rentals (NFT Ijara)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="api-play-target">Manzil (@username / post link / tc://)</label>
+                <input id="api-play-target" class="text-input" type="text" placeholder="@username yoki https://t.me/...">
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-run-api-playground">
+                <span class="ui-icon-slot" data-ui-icon="play"></span>
+                <span>So‘rovni bajarish</span>
+              </button>
+              <pre class="api-code-box api-test-output" id="api-play-output" hidden></pre>
+            </article>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- VIEW: CABINET -->
+      <section class="view-panel" id="view-cabinet" aria-labelledby="cabinet-heading" hidden>
+        <div class="panel-card profile-card">
+          <div class="profile-head">
+            <div class="avatar-ring" id="profile-avatar">FS</div>
+            <div class="profile-meta">
+              <div class="profile-title-row">
+                <h1 id="cabinet-heading" class="profile-name">Foydalanuvchi</h1>
+                <span class="role-label" id="profile-role-badge" hidden>· Admin</span>
+              </div>
+              <p class="profile-handle tabular" id="profile-handle">@username · ID: --</p>
+            </div>
+            <button type="button" class="btn btn-surface btn-sm" id="btn-cabinet-theme">
+              <span class="ui-icon-slot" data-ui-icon="palette"></span>
+              <span>Mavsum va Mavzu</span>
+            </button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <span class="kpi-head"><span class="ui-icon-slot" data-ui-icon="wallet"></span><span class="kpi-label">Balans</span></span>
+              <strong class="kpi-value tabular" id="cab-balance">0 so‘m</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-head"><span class="ui-icon-slot" data-ui-icon="chart"></span><span class="kpi-label">Jami xarajat</span></span>
+              <strong class="kpi-value tabular" id="cab-spent">0 so‘m</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-head"><span class="ui-icon-slot" data-ui-icon="users"></span><span class="kpi-label">Takliflar</span></span>
+              <strong class="kpi-value tabular" id="cab-refs">0 ta</strong>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-head"><span class="ui-icon-slot" data-ui-icon="nft"></span><span class="kpi-label">Faol ijara</span></span>
+              <strong class="kpi-value tabular" id="cab-rentals">0 ta</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="cabinet-split">
+          <article class="panel-card">
+            <div class="panel-title-row">
+              <span class="panel-ico-badge" data-ui-icon="card"></span>
+              <h2 class="panel-title">Hisobni to‘ldirish</h2>
+            </div>
+            <p class="panel-sub">Karta (P2P), Telegram Stars yoki TON orqali tezkor balans to‘ldiring.</p>
+            <div class="preset-chips" id="topup-presets">
+              <button type="button" class="preset-chip tabular" data-topup="10000">10 000</button>
+              <button type="button" class="preset-chip tabular is-selected" data-topup="25000">25 000</button>
+              <button type="button" class="preset-chip tabular" data-topup="50000">50 000</button>
+              <button type="button" class="preset-chip tabular" data-topup="100000">100 000</button>
+            </div>
+            <div class="topup-row">
+              <label for="topup-amount-input" class="sr-only">Summa (so‘m)</label>
+              <input id="topup-amount-input" class="text-input tabular" type="number" inputmode="numeric" min="1000" max="1000000000" value="25000" placeholder="Summa (so‘m)">
+              <button type="button" class="btn btn-primary" id="btn-submit-topup">
+                <span class="ui-icon-slot" data-ui-icon="wallet"></span>
+                <span>To‘ldirish</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="panel-card" id="referral-card">
+            <div class="panel-title-row">
+              <span class="panel-ico-badge" data-ui-icon="share"></span>
+              <h2 class="panel-title">Hamkorlik dasturi</h2>
+            </div>
+            <p class="panel-sub" id="ref-bonus-desc">Do‘stlaringizni taklif qiling va bonus oling!</p>
+            <div class="ref-link-box">
+              <code class="ref-code" id="ref-link-text">https://t.me/...</code>
+              <button type="button" class="btn btn-surface btn-sm" id="btn-copy-ref">
+                <span class="ui-icon-slot" data-ui-icon="copy"></span>
+                <span>Nusxalash</span>
+              </button>
+            </div>
+            <div class="ref-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-share-ref">
+                <span class="ui-icon-slot" data-ui-icon="share"></span>
+                <span>Do‘stlarga ulashish</span>
+              </button>
+              <a class="btn btn-surface btn-sm" id="btn-support-link" href="#" target="_blank" rel="noopener">
+                <span class="ui-icon-slot" data-ui-icon="help"></span>
+                <span>Yordam</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel-card">
+          <div class="panel-header">
+            <div class="panel-title-row">
+              <span class="panel-ico-badge" data-ui-icon="star"></span>
+              <div>
+                <span class="eyebrow">Reyting</span>
+                <h2 class="panel-title">Eng faol xaridorlar (Top 10)</h2>
+              </div>
+            </div>
+          </div>
+          <ol class="leaderboard-list" id="leaderboard-list"></ol>
+        </article>
+      </section>
+
+      <!-- VIEW: ADMIN (ADMIN PROTECTED) -->
+      <section class="view-panel" id="view-admin" aria-labelledby="admin-heading" hidden>
+        <div class="section-banner">
+          <div>
+            <span class="eyebrow">Admin panel</span>
+            <h1 id="admin-heading" class="section-title">Boshqaruv paneli</h1>
+          </div>
+          <div class="section-banner-actions" id="admin-header-controls" hidden>
+            <button type="button" class="btn btn-surface btn-sm" id="btn-refresh-admin">
+              <span class="ui-icon-slot" data-ui-icon="sync"></span>
+              <span>Yangilash</span>
+            </button>
+            <button type="button" class="btn btn-surface btn-sm" id="btn-lock-admin">
+              <span class="ui-icon-slot" data-ui-icon="admin"></span>
+              <span>Qulflash</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-auth-gate" class="auth-gate-wrap"></div>
+
+        <div id="admin-authorized-content" hidden>
+        <div class="chip-row chip-rail" id="admin-tab-chips">
+          <button type="button" class="filter-chip is-active" data-admin-tab="overview"><span class="ui-icon-slot" data-ui-icon="chart"></span><span>Dashboard</span></button>
+          <button type="button" class="filter-chip" data-admin-tab="orders"><span class="ui-icon-slot" data-ui-icon="orders"></span><span>Buyurtmalar</span></button>
+          <button type="button" class="filter-chip" data-admin-tab="users"><span class="ui-icon-slot" data-ui-icon="users"></span><span>Foydalanuvchilar</span></button>
+          <button type="button" class="filter-chip" data-admin-tab="products"><span class="ui-icon-slot" data-ui-icon="box"></span><span>Mahsulotlar</span></button>
+          <button type="button" class="filter-chip" data-admin-tab="rentals"><span class="ui-icon-slot" data-ui-icon="nft"></span><span>Ijaralar</span></button>
+          <button type="button" class="filter-chip" data-admin-tab="nfts"><span class="ui-icon-slot" data-ui-icon="diamond"></span><span>NFT inventar</span></button>
+          <button type="button" class="filter-chip" data-admin-tab="settings"><span class="ui-icon-slot" data-ui-icon="settings"></span><span>Sozlamalar</span></button>
+        </div>
+
+        <div id="admin-pane-overview" class="admin-pane">
+          <div class="kpi-grid" id="admin-kpi-grid"></div>
+          <article class="panel-card">
+            <h2 class="panel-title">Buyurtma holatlari</h2>
+            <div class="admin-status-grid" id="admin-status-grid"></div>
+          </article>
+        </div>
+
+        <div id="admin-pane-orders" class="admin-pane" hidden>
+          <div class="chip-row" id="admin-order-filters">
+            <button type="button" class="filter-chip is-active" data-admin-status="">Barchasi</button>
+            <button type="button" class="filter-chip" data-admin-status="pending">Kutilmoqda</button>
+            <button type="button" class="filter-chip" data-admin-status="processing">Jarayonda</button>
+            <button type="button" class="filter-chip" data-admin-status="review">Tekshiruvda</button>
+            <button type="button" class="filter-chip" data-admin-status="completed">Bajarildi</button>
+            <button type="button" class="filter-chip" data-admin-status="rejected">Rad etildi</button>
+          </div>
+          <div class="orders-list" id="admin-orders-list"></div>
+        </div>
+
+        <div id="admin-pane-users" class="admin-pane" hidden>
+          <div class="field-group admin-search-wrap">
+            <input id="admin-user-search" class="text-input" type="search" placeholder="ID, @username yoki ism bo‘yicha qidirish...">
+          </div>
+          <div class="orders-list" id="admin-users-list"></div>
+        </div>
+
+        <div id="admin-pane-products" class="admin-pane" hidden>
+          <article class="panel-card">
+            <h2 class="panel-title">Yangi mahsulot qo‘shish</h2>
+            <div class="admin-form-grid">
+              <select id="admin-prod-cat" class="select-input">
+                <option value="stars">Stars</option>
+                <option value="premium">Premium</option>
+                <option value="smm">SMM</option>
+                <option value="gift">Gift</option>
+              </select>
+              <input id="admin-prod-title" class="text-input" type="text" placeholder="Mahsulot nomi" maxlength="80">
+              <input id="admin-prod-price" class="text-input" type="number" inputmode="numeric" min="100" placeholder="Narx (so‘m)">
+              <input id="admin-prod-apicode" class="text-input" type="text" placeholder="API code (ixtiyoriy)" maxlength="64">
+              <button type="button" class="btn btn-primary" id="btn-admin-add-product">Qo‘shish</button>
+            </div>
+          </article>
+          <div class="orders-list" id="admin-products-list"></div>
+        </div>
+
+        <div id="admin-pane-rentals" class="admin-pane" hidden>
+          <p class="panel-sub">Kutilayotgan NFT ijaralari. Har bir holat uchun amal tugmalari.</p>
+          <div class="orders-list" id="admin-rentals-list"></div>
+        </div>
+
+        <div id="admin-pane-nfts" class="admin-pane" hidden>
+          <article class="panel-card">
+            <h2 class="panel-title">Yangi NFT qo‘shish</h2>
+            <div class="admin-form-grid">
+              <input id="admin-nft-title" class="text-input" type="text" placeholder="NFT nomi" maxlength="80">
+              <input id="admin-nft-address" class="text-input" type="text" placeholder="TON NFT manzili (EQ.../UQ...)" maxlength="128">
+              <input id="admin-nft-price" class="text-input" type="number" inputmode="decimal" min="0" step="0.000000001" placeholder="Kunlik narx (TON)">
+              <button type="button" class="btn btn-primary" id="btn-admin-add-nft">Qo‘shish</button>
+            </div>
+          </article>
+          <div class="orders-list" id="admin-nfts-list"></div>
+        </div>
+
+        <div id="admin-pane-settings" class="admin-pane" hidden>
+          <article class="panel-card">
+            <h2 class="panel-title">Narxlar va tariflar</h2>
+            <div class="admin-form-grid">
+              <label class="field-label">Post Star narxi (so‘m)<input id="set-post_star_price_uzs" class="text-input" type="number" min="100"></label>
+              <label class="field-label">Min Post Stars<input id="set-min_post_stars" class="text-input" type="number" min="1"></label>
+              <label class="field-label">Stars kursi (so‘m/⭐)<input id="set-stars_uzs_rate" class="text-input" type="number" min="1"></label>
+              <label class="field-label">TON kursi (so‘m/TON)<input id="set-ton_uzs_rate" class="text-input" type="number" min="1"></label>
+              <label class="field-label">Price markup (%)<input id="set-price_markup_percent" class="text-input" type="number" min="0"></label>
+            </div>
+          </article>
+          <article class="panel-card">
+            <h2 class="panel-title">To‘lov va karta</h2>
+            <div class="admin-form-grid">
+              <label class="field-label">Karta raqami<input id="set-card_number" class="text-input" type="text" maxlength="32"></label>
+              <label class="field-label">Karta egasi<input id="set-card_holder" class="text-input" type="text" maxlength="80"></label>
+              <label class="field-label">TON hamyon (buyurtmalar)<input id="set-ton_wallet" class="text-input" type="text" maxlength="128"></label>
+              <label class="field-label">TON hamyon (ijara)<input id="set-rent_ton_wallet" class="text-input" type="text" maxlength="128"></label>
+            </div>
+          </article>
+          <article class="panel-card">
+            <h2 class="panel-title">Hamkorlik va umumiy</h2>
+            <div class="admin-form-grid">
+              <label class="field-label">Qo‘llab-quvvatlash<input id="set-support_username" class="text-input" type="text" maxlength="80" placeholder="@admin"></label>
+              <label class="field-label">Ref bonus turi<select id="set-ref_bonus_type" class="select-input"><option value="purchase">Xariddan %</option><option value="register">Ro‘yxatdan bonus</option></select></label>
+              <label class="field-label">Ref bonus miqdori<input id="set-ref_bonus_amount" class="text-input" type="number" min="0"></label>
+              <label class="field-label">Tashqi Bot Narx URL<input id="set-bot_pricing_url" class="text-input" type="url" placeholder="https://.../api/catalog"></label>
+              <label class="field-label">Ref faollashtirish<select id="set-ref_enabled" class="select-input"><option value="1">Yoqilgan</option><option value="0">O‘chirilgan</option></select></label>
+              <label class="field-label">Avto narx (Bot + CBU/TON)<select id="set-auto_price_enabled" class="select-input"><option value="1">Yoqilgan</option><option value="0">O‘chirilgan</option></select></label>
+              <label class="field-label">TON avto-tekshiruv<select id="set-ton_auto_verify" class="select-input"><option value="1">Yoqilgan</option><option value="0">O‘chirilgan</option></select></label>
+            </div>
+          </article>
+          <article class="panel-card" id="admin-password-card">
+            <h2 class="panel-title">Admin parol va xavfsizlik</h2>
+            <p class="panel-sub" id="admin-pass-status">Admin va API bo‘limlariga kirish uchun parolni yangilash</p>
+            <div class="admin-form-grid">
+              <label class="field-label">Yangi admin parol<input id="admin-new-pass-input" class="text-input" type="password" autocomplete="new-password" placeholder="Kamida 4 belgi"></label>
+              <label class="field-label">Parolni tasdiqlash<input id="admin-new-pass-confirm" class="text-input" type="password" autocomplete="new-password" placeholder="Qayta kiriting"></label>
+              <div class="field-group" style="justify-content: flex-end;">
+                <button type="button" class="btn btn-surface" id="btn-admin-change-pass">Parolni yangilash</button>
+              </div>
+            </div>
+          </article>
+          <div class="order-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="btn-admin-save-settings">Barcha o‘zgarishlarni saqlash</button>
+            <button type="button" class="btn btn-surface btn-lg" id="btn-admin-sync-prices">Bot &amp; bozor narxlarini sinxronlash</button>
+          </div>
+        </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar (hidden on desktop >= 960px) -->
+    <nav class="bottom-nav" aria-label="Mobil navigatsiya">
+      <button type="button" class="nav-tab is-active" data-view="shop">
+        <span class="ui-icon-slot nav-ico-slot" data-ui-icon="shop"></span>
+        <span>Do‘kon</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="rent">
+        <span class="ui-icon-slot nav-ico-slot" data-ui-icon="nft"></span>
+        <span>NFT</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="orders">
+        <span class="ui-icon-slot nav-ico-slot" data-ui-icon="orders"></span>
+        <span>Tarix</span>
+        <span class="nav-badge tabular" id="nav-orders-badge" hidden>0</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="api">
+        <span class="ui-icon-slot nav-ico-slot" data-ui-icon="api"></span>
+        <span>API</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="admin" id="nav-admin-tab">
+        <span class="ui-icon-slot nav-ico-slot" data-ui-icon="admin"></span>
+        <span>Admin</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="cabinet">
+        <span class="ui-icon-slot nav-ico-slot" data-ui-icon="cabinet"></span>
+        <span>Kabinet</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: CHECKOUT / PAYMENT -->
+  <dialog id="checkout-dialog" class="modal-dialog" closedby="any" aria-labelledby="checkout-title">
+    <div class="modal-shell">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <h2 id="checkout-title" class="modal-title">Buyurtmani rasmiylashtirish</h2>
+        <button type="button" class="modal-close" data-close-dialog="checkout-dialog" aria-label="Oynani yopish">×</button>
+      </div>
+      <div class="modal-body" id="checkout-body"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: NFT RENT FLOW -->
+  <dialog id="rent-dialog" class="modal-dialog" closedby="any" aria-labelledby="rent-dialog-title">
+    <div class="modal-shell">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <h2 id="rent-dialog-title" class="modal-title">NFT Ijarasi</h2>
+        <button type="button" class="modal-close" data-close-dialog="rent-dialog" aria-label="Oynani yopish">×</button>
+      </div>
+      <div class="modal-body" id="rent-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: THEME STUDIO (SEASON & TIMEZONE) -->
+  <dialog id="theme-dialog" class="modal-dialog" closedby="any" aria-labelledby="theme-dialog-title">
+    <div class="modal-shell">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <h2 id="theme-dialog-title" class="modal-title">Mavsum va Dizayn Studiyasi</h2>
+        <button type="button" class="modal-close" data-close-dialog="theme-dialog" aria-label="Oynani yopish">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="theme-info-box">
+          <p><strong>Hudud:</strong> <span id="theme-tz-name">Asia/Tashkent (UTC+05:00)</span></p>
+          <p><strong>Mahalliy vaqt:</strong> <span id="theme-local-time" class="tabular">--:--</span> · <span id="theme-day-phase">Kunduz</span></p>
+        </div>
+
+        <fieldset class="theme-fieldset">
+          <legend>O‘zbekiston fasl stili</legend>
+          <div class="season-grid" id="season-selector">
+            <button type="button" class="season-option is-active" data-season-pick="auto">🕒 Avto (Faslga mos)</button>
+            <button type="button" class="season-option" data-season-pick="winter">❄️ Qish (Muz)</button>
+            <button type="button" class="season-option" data-season-pick="spring">🌸 Bahor (Navro‘z)</button>
+            <button type="button" class="season-option" data-season-pick="summer">☀️ Yoz (Quyosh)</button>
+            <button type="button" class="season-option" data-season-pick="autumn">🍂 Kuz (Oltin)</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="theme-fieldset">
+          <legend>Yorug‘lik rejimi</legend>
+          <div class="season-grid" id="scheme-selector">
+            <button type="button" class="season-option is-active" data-scheme-pick="auto">🌓 Avto</button>
+            <button type="button" class="season-option" data-scheme-pick="dark">🌙 Tungi (Dark)</button>
+            <button type="button" class="season-option" data-scheme-pick="light">☀️ Kunduzgi (Light)</button>
+          </div>
+        </fieldset>
+
+        <label class="toggle-row">
+          <span>Mavsumiy animatsiya effektlari</span>
+          <input type="checkbox" id="toggle-fx" checked>
+        </label>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- MODAL: INLINE CONFIRM / PROMPT (NO window.confirm/prompt) -->
+  <dialog id="action-dialog" class="modal-dialog" closedby="any" aria-labelledby="action-dialog-title">
+    <div class="modal-shell">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="modal-head">
+        <h2 id="action-dialog-title" class="modal-title">Tasdiqlash</h2>
+        <button type="button" class="modal-close" data-close-dialog="action-dialog" aria-label="Oynani yopish">×</button>
+      </div>
+      <div class="modal-body" id="action-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Toast Container -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/static/app.js?v=20261206-mobile-fix"></script>
+</body>
+</html>
